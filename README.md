@@ -1,31 +1,22 @@
-# Sourabh Somani: personal website
+# sourabhsomani.com
 
-A static site with a scroll-driven 3D journey through seven projects. No build step.
-
-## Host on GitHub Pages
-
-1. Create a public repository. Name it `sourabhsomani.github.io` to get the address `https://sourabhsomani.github.io/`, or use any other name to get `https://sourabhsomani.github.io/<name>/`.
-2. Upload everything in this folder, so that `index.html` is at the top level of the repository.
-3. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-
-To use your own domain, set it in the same Pages screen and update its DNS records.
-
-## Edit
+Personal website of Sourabh Somani. Static files, no build step.
 
 | What | Where |
 | --- | --- |
-| Text and links | `index.html` |
-| Email, store link, resume, talk links | `SITE` at the top of `js/app.js` |
-| Camera moves | `CAMERA` in `js/app.js` |
+| Home page text and links | `index.html` |
+| Project pages | `projects/` |
+| All talk photos | `gallery.html` |
+| Real app screenshots | `img/apps/` |
+| Social sharing images | `img/og/` |
 | Colours and layout | `css/style.css` |
-| Photos | `img/` |
-| Book cover | the `cover-art` image near the end of `index.html` |
-| Main web address | the `canonical` link in `index.html` |
+| 3D model, camera moves and optional links | `js/world.js` |
+| Home page behaviour | `js/app.js` |
+| Project page and photo ring animation | `js/project.js`, `js/ring.js` |
+| Search engine files | `sitemap.xml`, `robots.txt` |
 
-## Run locally
+The contact address appears in `index.html`, `gallery.html`, `404.html` and `projects/*.html`.
 
-Run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+To view it on your computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`. Opening `index.html` directly shows the drawn version without 3D.
 
-## Third-party files
-
-three.js 0.160.0 (MIT), Inter (OFL 1.1) and JetBrains Mono (OFL 1.1). Licences are next to the files.
+Third-party files: three.js 0.160.0 (MIT), Inter and JetBrains Mono (OFL 1.1). Licences are next to the files.
