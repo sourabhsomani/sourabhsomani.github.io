@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>Gold jewellery calculator</title>
+<meta name="description" content="Gold jewellery price calculator for India with live gold rate, making charges, GST, wastage, hallmark fee and old gold exchange.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c060e);--ink:light-dark(#2b0a15,#fbeaee);--soft:light-dark(#fbe6ea,#350f1c);--line:light-dark(#b98895,#7d4657);--mut:light-dark(#6d4450,#d3aab5);--act:light-dark(#7a1232,#f0c04f);--on:light-dark(#fff,#2b0a15);--deep:#6d0f2c;--gold:#f0c04f;--pink:#ff9db0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,5vw,48px)/1.05 "Rozha One",Georgia,serif;margin:0;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0}p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1200px)/2))}
+input,select,button{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:8px}
+input:not([type=radio]),select{width:100%;padding:6px 12px;border:1.5px solid var(--line);background:var(--bg)}
+button{cursor:pointer;border:0;padding:8px 18px;font-weight:700;background:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.mut{color:var(--mut);font-size:15px}.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding-block:22px}.top p{margin-top:6px;color:#ffdbe2}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.form{padding:28px clamp(16px,3vw,40px) 36px max(16px,calc((100vw - 1200px)/2));display:grid;gap:20px;align-content:start}
+.bill{background:var(--deep);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2)) 36px clamp(16px,3vw,40px)}
+fieldset{border:0;padding:0;margin:0}legend,label>span,.lab{font-weight:700;display:block;padding:0;margin-bottom:5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{flex:1 0 auto;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg b{display:grid;place-items:center;min-height:44px;padding:4px 12px;border-radius:8px;background:var(--soft);font-weight:500;text-align:center;line-height:1.2}
+#kar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#kar b{padding:4px 2px}.seg :checked+b{background:var(--act);color:var(--on);font-weight:700}.seg :focus-visible+b{outline:3px solid var(--pink);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+details.x{border-top:1.5px solid var(--line);padding-top:6px}details.x>div{display:grid;gap:14px;padding:8px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::after{content:"+";font-size:24px;line-height:1}details[open]>summary::after{content:"\2212"}
+.bill svg{display:block;width:min(100%,370px);margin:auto}
+.bill dl{margin:12px 0 0}.bill dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #a24a64}
+.bill dt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.bill dd{margin:0;font-weight:700;white-space:nowrap}.bill .tot{font-size:22px;font-weight:700;border:0}.bill .tot dd{color:var(--gold)}
+.bill button{background:var(--gold);color:#2b0a15}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.acts .alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+#say{color:#ffdbe2;margin-top:12px}
+.bar{display:none}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.form,.bill{padding-inline:16px}
+.bar{display:flex;position:sticky;bottom:0;z-index:3;background:var(--gold);color:#2b0a15;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;font-weight:700;text-decoration:none}.bar b{font-size:22px}}
+</style>
+<header class="band top"><h1>Gold jewellery calculator</h1><p>Final bill with making charges, GST, hallmark and old gold exchange.</p></header>
+<main>
+<section class="calc" id="calc">
+<form class="form" id="f">
+<fieldset><legend>What do you want to find?</legend><div class="seg">
+<label><input type="radio" name="mode" id="mW" value="w" checked><b>Price from weight</b></label>
+<label><input type="radio" name="mode" id="mB" value="b"><b>Weight from budget</b></label></div></fieldset>
+<fieldset><legend>Gold purity</legend><div class="seg" id="kar"></div></fieldset>
+<div class="two" id="wBox"><label><span>Gold weight</span><input id="wt" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+<label><span>Unit</span><select id="unit"><option value="1">Gram</option><option value="8">Sovereign / pavan (8 g)</option><option value="11.6638">Tola (11.664 g)</option><option value="31.1035">Troy ounce (31.1 g)</option><option value="1000">Kilogram</option><option value="0.2">Carat weight (0.2 g)</option></select></label></div>
+<label id="bBox" hidden><span>Your budget, all inclusive (₹)</span><input id="budget" type="number" inputmode="numeric" min="0" step="any" value="100000"></label>
+<fieldset><legend>Making charges</legend><div class="seg">
+<label><input type="radio" name="mk" id="kP" value="p" checked><b>% of gold</b></label>
+<label><input type="radio" name="mk" id="kG" value="g"><b>₹ per gram</b></label>
+<label><input type="radio" name="mk" id="kF" value="f"><b>Fixed ₹</b></label></div>
+<div class="two" style="margin-top:10px"><label><span id="mkLab">Making (%)</span><input id="making" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+<label><span>Discount on making (%)</span><input id="disc" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label></div>
+<p class="mut" id="mkHint" style="margin-top:6px"></p></fieldset>
+<fieldset><legend>GST</legend><div class="seg">
+<label><input type="radio" name="gst" id="g3" value="3" checked><b>3% on total</b></label>
+<label><input type="radio" name="gst" id="g5" value="5"><b>3% gold, 5% making</b></label>
+<label><input type="radio" name="gst" id="g0" value="0"><b>No GST</b></label></div></fieldset>
+<details class="x" id="dR" open><summary>Gold rate per gram (₹)</summary><div>
+<div class="seg"><label><input type="radio" name="src" id="sL" value="live" checked><b>Live rate</b></label>
+<label><input type="radio" name="src" id="sM" value="manual"><b>My own rate</b></label></div>
+<p id="rNote" aria-live="polite"></p>
+<div class="three" id="rates"></div>
+<div class="two" id="liveBox"><label><span>Duty and local premium (%)</span><input id="prem" type="number" inputmode="decimal" min="0" step="any" value="17.5"></label><button type="button" id="again">Refresh rate</button></div>
+<div id="fillBox"><button type="button" id="fill">Work out other purities from 24K</button></div>
+<p class="mut">Type in any rate box to switch to your own rate.</p></div></details>
+<details class="x" id="dX"><summary>Stones, wastage, hallmark</summary><div>
+<div class="two"><label><span>Stone / diamond value (₹)</span><input id="stone" type="number" inputmode="numeric" min="0" step="any" value="0"></label>
+<label><span>Wastage (%)</span><input id="waste" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label><span>Hallmarked pieces</span><input id="pcs" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+<label><span>Hallmark fee per piece (₹)</span><input id="hall" type="number" inputmode="decimal" min="0" step="any" value="45"></label></div>
+<p class="mut">Enter gold weight without stones. 18% GST is added to the hallmark fee unless GST is off.</p></div></details>
+<details class="x" id="dO"><summary>Old gold exchange</summary><div>
+<div class="three"><label><span>Old gold (g)</span><input id="oldW" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label><span>Purity</span><select id="oldK"></select></label>
+<label><span>Deduction (%)</span><input id="oldD" type="number" inputmode="decimal" min="0" max="100" step="any" value="2"></label></div>
+<p class="mut">The old gold value is taken off after GST on the new piece.</p></div></details>
+</form>
+<div class="bill" id="bill">
+<svg id="ring" viewBox="0 0 370 330" role="img" aria-label="Gold ring showing how the price is split"></svg>
+<dl class="num" id="rows"></dl><p id="say" aria-live="polite"></p>
+<div class="acts"><button type="button" id="copy">Copy bill</button><button type="button" id="reset" class="alt">Reset</button></div>
+</div></section>
+<a class="bar" href="#bill"><span id="barL">You pay</span><b class="num" id="barT"></b></a>
+
+<style>
+.ex{background:var(--soft)}.ex>p{margin:10px 0 24px}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 32px}
+.exg article{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--act);padding-top:12px}
+.exg ol{list-style:none;margin:0;padding:0;font-size:16px}.exg li{display:flex;justify-content:space-between;gap:10px}.exg li b{white-space:nowrap;font-weight:500}
+.exg .big{font-size:26px;font-weight:700;line-height:1.1;margin-top:auto}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.split i{display:block}
+</style>
+<section class="band ex" id="examples"><h2>Ten worked examples</h2><p>Sample weights and charges, priced at the rates set above. Tap one to open it in the calculator.</p><div class="exg num" id="exg"></div></section>
+
+<style>
+.cmp h2{margin-bottom:10px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:44px}
+.hb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}.hb i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--act)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:700}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<section class="band cmp"><div class="cols num">
+<div><h2>What each making % adds</h2><p class="mut" id="cmpT"></p><div id="cmp"></div></div>
+<div><h2>Price by weight</h2><p class="mut" id="tabT"></p><table><thead><tr><th>Weight</th><th>Gold</th><th>Making</th><th>With GST</th></tr></thead><tbody id="tab"></tbody></table></div></div></section>
+
+<style>
+.how{background:var(--soft)}.how .cols{margin-top:20px}.how ol{margin:0;padding-left:22px}.how li{margin-bottom:10px}.how details{border-bottom:1px solid var(--line)}.how details p{padding-bottom:14px}
+footer{background:var(--deep);color:#fff}footer a{color:var(--gold)}footer p+p{margin-top:8px;color:#ffdbe2}footer strong{font-size:20px}
+</style>
+<section class="band how"><h2>How the bill is worked out</h2><div class="cols">
+<ol><li><b>Gold value</b> = weight × rate per gram for that purity.</li><li><b>Wastage</b>, if charged = gold value × wastage %.</li><li><b>Making</b> = gold value × %, or weight × ₹ per gram, or a fixed amount, less any discount.</li><li><b>GST</b> = 3% of gold, wastage, making and stones together.</li><li><b>Hallmark</b> = fee per piece plus 18% GST.</li><li><b>You pay</b> = all of these, less the value of old gold.</li></ol>
+<div>
+<details><summary>Which GST option should I choose?</summary><p>Finished jewellery bought from a shop is normally billed at 3% on the full value, making included. The 5% option is for bills that show making as a separate job, for example when you supply the gold. Match it to your jeweller's bill.</p></details>
+<details><summary>Is a percentage or a per gram charge cheaper?</summary><p>Compare them on the same rate. The line under the making field converts one into the other as you type.</p></details>
+<details><summary>What do 916, 750 and 999 mean?</summary><p>They show parts of pure gold in 1,000. 916 is 22K, 750 is 18K and 999 is 24K. Look for the BIS mark, purity and the six-character HUID on the piece.</p></details>
+<details><summary>Why is my jeweller's price different?</summary><p>City rates, the shop's own board rate, wastage and stone prices all vary. Type the shop's rate into the calculator to check its bill.</p></details>
+</div></div></section>
+</main>
+<footer class="band"><p><strong>Created by Sourabh Somani</strong></p><p>More tools at <a href="https://goldcalculator.net.in/">goldcalculator.net.in</a></p><p>World gold price from <a href="https://gold-api.com">gold-api.com</a>. <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>.</p><p>Results are estimates. Confirm the rate and charges with your jeweller before you buy.</p></footer>
+
+<script>{
+/* ===== SETTINGS: change these if you need to =====
+   Live 24K rate = world price (USD per ounce) x USD to INR / 31.1035 x (1 + premium %).
+   The premium starts at 17.5% (15% import duty plus local premium). Change it in the
+   "prem" input above when the duty or market changes.
+   OWN_API: if you have your own rate API, put its URL here. It must return per gram
+   rupee rates as {"24":12529,"22":11485,"18":9397}. Missing purities come from 24K.
+   Never put a secret API key in this file, since every visitor can read it. */
+const OWN_API='',GOLD_API='https://api.gold-api.com/price/XAU',FX_API='https://open.er-api.com/v6/latest/USD',REFRESH_MIN=10;
+const $=i=>document.getElementById(i),K=[24,22,21,18,14,10],P={24:1,22:22/24,21:.875,18:.75,14:14/24,10:10/24};
+const base={24:12529,22:11485,21:10963,18:9397,14:7309,10:5220};
+$('kar').innerHTML=K.map(k=>`<label><input type="radio" name="k" id="k${k}" value="${k}"${k==22?' checked':''}><b>${k}K</b></label>`).join('');
+$('rates').innerHTML=K.map(k=>`<label><span>${k}K</span><input id="r${k}" type="number" inputmode="decimal" min="0" step="any" value="${base[k]}"></label>`).join('');
+$('oldK').innerHTML=K.map(k=>`<option value="${k}"${k==22?' selected':''}>${k}K</option>`).join('');
+const nf=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}),rs=n=>(n<0?'−':'')+'₹'+nf.format(Math.abs(n)),gm=n=>(+n.toFixed(3)).toLocaleString('en-IN',{maximumFractionDigits:3})+' g';
+const val=i=>Math.max(0,parseFloat($(i).value)||0),pick=n=>document.querySelector(`[name=${n}]:checked`).value;
+const rate=k=>val('r'+k),fields=[...document.querySelectorAll('#f input,#f select')],KEY='goldcalc2';
+let rDate='',live=null,msg='',busy=0;
+const defs={mode:'w',k:22,w:10,budget:0,mk:'p',making:12,disc:0,gst:'3',stone:0,waste:0,pcs:1,hall:45,oldW:0,oldK:22,oldD:2};
+const read=()=>({mode:pick('mode'),k:+pick('k'),w:val('wt')*+$('unit').value,budget:val('budget'),mk:pick('mk'),making:val('making'),disc:Math.min(100,val('disc')),gst:pick('gst'),stone:val('stone'),waste:val('waste'),pcs:val('pcs'),hall:val('hall'),oldW:val('oldW'),oldK:+$('oldK').value,oldD:Math.min(100,val('oldD'))});
+function sum(s,w){
+ const gold=w*rate(s.k),waste=gold*s.waste/100,full=s.mk=='p'?gold*s.making/100:s.mk=='g'?w*s.making:s.making,making=full*(1-s.disc/100);
+ const gst=s.gst=='0'?0:(gold+waste+s.stone)*.03+making*(s.gst=='5'?.05:.03),hall=s.pcs*s.hall*(s.gst=='0'?1:1.18),old=s.oldW*rate(s.oldK)*(1-s.oldD/100);
+ return{w,gold,waste,full,making,stone:s.stone,gst,hall,old,total:gold+waste+making+s.stone+gst+hall-old};
+}
+function calc(s){
+ if(s.mode!='b')return sum(s,s.w);
+ const a=sum(s,0).total,b=sum(s,1).total-a,w=b>0?(s.budget-a)/b:0,r=sum(s,Math.max(0,w));r.short=w<=0;return r;
+}
+const parts=r=>[['Gold',r.gold+r.waste,'#f0c04f'],['Making',r.making,'#ff9db0'],['Stones',r.stone,'#9fe3ef'],['GST and hallmark',r.gst+r.hall,'#ffffff']];
+function ring(r,s){
+ const ps=parts(r).filter(p=>p[1]>0),t=ps.reduce((a,p)=>a+p[1],0)||1,R=104,C=2*Math.PI*R;let at=0;
+ const arcs=ps.map(p=>{const f=p[1]/t,o=`<circle cx="185" cy="175" r="${R}" fill="none" stroke="${p[2]}" stroke-width="34" stroke-dasharray="${Math.max(0,f*C-(ps.length>1?2:0))} ${C}" stroke-dashoffset="${-at*C}" transform="rotate(-90 185 175)"/>`;at+=f;return o}).join('');
+ const big=s.mode=='b'?gm(r.w):rs(Math.abs(r.total)),fs=big.length>12?21:big.length>9?25:29;
+ $('ring').innerHTML=`<circle cx="185" cy="184" r="${R}" fill="none" stroke="#470518" stroke-width="38"/>${arcs}
+ <circle cx="185" cy="175" r="118" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="150 600" transform="rotate(200 185 175)"/><circle cx="185" cy="175" r="87" fill="none" stroke="#6b3b00" stroke-opacity=".45" stroke-width="3"/>
+ <path d="M160 66l-14-10h78l-14 10z" fill="#b57b16"/><path d="M185 72 142 34l16-22h54l16 22z" fill="#d9f6ff"/><path d="M142 34h86l-43 38z" fill="#8fd6e8"/><path d="M168 34h34l-17 38z" fill="#fff"/><path d="M158 12l10 22 17-22 17 22 10-22" fill="none" stroke="#6fbfd3" stroke-width="1.5"/>
+ <text x="185" y="160" text-anchor="middle" fill="#ffdbe2" font-size="16">${s.mode=='b'?'You can buy':r.total<0?'You get back':'You pay'}</text><text x="185" y="194" text-anchor="middle" fill="#fff" font-weight="700" font-size="${fs}">${big}</text><text x="185" y="218" text-anchor="middle" fill="#ffdbe2" font-size="16">${s.mode=='b'?s.k+'K gold':gm(r.w)+', '+s.k+'K'}</text>`;
+}
+const lines=(r,s)=>[['Gold, '+gm(r.w)+' × '+rs(rate(s.k)),r.gold,'#f0c04f'],['Wastage '+s.waste+'%',r.waste,'#f0c04f'],['Making'+(s.mk=='p'?` ${s.making}%`:s.mk=='g'?` ₹${s.making}/g`:'')+(s.disc?`, ${s.disc}% off`:''),r.making,'#ff9db0'],['Stones',r.stone,'#9fe3ef'],['GST',r.gst,'#fff'],[`Hallmark, ${s.pcs} pc`,r.hall,'#fff'],['Old gold',-r.old,'#c98a9b']].filter((l,i)=>l[1]||i==0||i==2);
+const ex=[
+['Daily wear ring',{w:4,making:14}],['Gold chain',{}],['Mangalsutra with beads',{w:15,making:16,stone:3000}],
+['Pair of bangles',{w:24,making:10,pcs:2}],['Diamond ring',{k:18,w:3.5,mk:'g',making:1200,stone:35000}],
+['Bridal necklace set',{w:40,making:18,waste:2,pcs:3}],['Gold coin, fixed making',{k:24,mk:'f',making:1500}],
+['Festival offer, 50% off making',{w:20,making:15,disc:50}],['Old chain exchanged for new',{w:12,oldW:8}],['What ₹1 lakh buys',{mode:'b',budget:100000}]
+].map(([n,o])=>[n,{...defs,...o}]);
+let last;
+function draw(){
+ const s=read(),r=calc(s);last=[s,r];
+ $('wBox').hidden=s.mode=='b';$('bBox').hidden=s.mode!='b';$('wBox').style.display=s.mode=='b'?'none':'';
+ $('mkLab').textContent=s.mk=='p'?'Making (%)':s.mk=='g'?'Making (₹ per gram)':'Making (fixed ₹)';
+ const rt=rate(s.k),net=s.making*(1-s.disc/100);
+ $('mkHint').textContent=!rt?'Enter a gold rate to compare charges.':s.mk=='p'?`Equal to ${rs(net*rt/100)} per gram after discount.`:s.mk=='g'?`Equal to ${(net/rt*100).toFixed(1)}% of the gold value after discount.`:r.gold?`Equal to ${(r.making/r.gold*100).toFixed(1)}% of the gold value after discount.`:'';
+ ring(r,s);
+ $('rows').innerHTML=lines(r,s).map(l=>`<div><dt><i style="background:${l[2]}"></i>${l[0]}</dt><dd>${rs(l[1])}</dd></div>`).join('')+`<div class="tot"><dt>${r.total<0?'You get back':'You pay'}</dt><dd>${rs(Math.abs(r.total))}</dd></div>`;
+ $('say').textContent=r.short&&s.mode=='b'?'This budget does not cover the fixed charges. Raise it or lower the charges.':r.w&&r.total>0&&!r.old?`You pay ${rs(r.total/r.w)} per gram, everything included.`:'';
+ $('barL').textContent=s.mode=='b'?'You can buy':r.total<0?'You get back':'You pay';$('barT').textContent=s.mode=='b'?gm(r.w):rs(Math.abs(r.total));
+ const L=pick('src')=='live';$('liveBox').style.display=L?'':'none';$('fillBox').style.display=L?'none':'';
+ $('rNote').textContent=L?(msg||'Getting the live rate…'):rDate?`Your own rates, last changed ${rDate}.`:'Type in your jeweller’s rate for today.';
+ $('exg').innerHTML=ex.map(([n,e],i)=>{const q=calc(e),ps=parts(q),t=ps.reduce((a,p)=>a+p[1],0)||1;return`<article><h3>${n}</h3><div class="split">${ps.map((p,j)=>`<i style="width:${p[1]/t*100}%;background:${['#e0a92e','#e0476a','#3aa9bd','#8a6470'][j]}"></i>`).join('')}</div><ol>${lines(q,e).map(l=>`<li><span>${l[0]}</span><b>${rs(l[1])}</b></li>`).join('')}</ol><div class="big">${e.mode=='b'?gm(q.w)+' of '+e.k+'K':rs(q.total)}</div><button type="button" data-e="${i}" aria-label="Open example: ${n}">Open in calculator</button></article>`}).join('');
+ const w=r.w||10,c=[8,10,12,15,18,20,25].map(m=>[m,sum({...s,mk:'p',making:m,disc:0},w).making]);
+ $('cmpT').textContent=`Making charge before GST on ${gm(w)} of ${s.k}K gold.`;
+ $('cmp').innerHTML=c.map(([m,v])=>`<div class="hb"><b>${m}%</b><span><i style="width:${m*4}%"></i></span><b>${rs(v)}</b></div>`).join('');
+ $('tabT').textContent=`${s.k}K gold with the making and GST chosen above. No stones, hallmark or old gold.`;
+ $('tab').innerHTML=[1,2,5,8,10,20,50,100].map(g=>{const q=sum({...s,stone:0,pcs:0,oldW:0},g);return`<tr><td>${g} g</td><td>${rs(q.gold+q.waste)}</td><td>${rs(q.making)}</td><td>${rs(q.total)}</td></tr>`}).join('');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({d:rDate,v:fields.map(e=>[e.id,e.type=='radio'?e.checked:e.value])}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){rDate=o.d||'';o.v.forEach(([i,v])=>{const e=$(i);if(e)e.type=='radio'?e.checked=v:e.value=v})}}catch(e){}
+const touch=()=>{$('sM').checked=true;rDate=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+function apply(){
+ if(!live||pick('src')!='live')return;
+ const g24=live.own?live.own[24]:live.usd*live.inr/31.1035*(1+val('prem')/100);
+ K.forEach(k=>$('r'+k).value=Math.round(live.own&&+live.own[k]>0?+live.own[k]:g24*P[k]));
+ msg=`Live rate, checked ${live.at}.`+(live.own?'':` World gold $${live.usd.toLocaleString('en-US',{maximumFractionDigits:2})} per ounce, $1 = ₹${live.inr.toFixed(2)}.`);
+}
+async function load(){
+ if(busy||pick('src')!='live')return;busy=1;$('again').disabled=true;$('again').textContent='Refreshing…';
+ try{
+  let n;
+  if(OWN_API){const o=await get(OWN_API);if(!(+o[24]>0))throw Error('no 24K rate');n={own:o}}
+  else{const[g,f]=await Promise.all([get(GOLD_API),get(FX_API)]);n={usd:+g.price,inr:+(f.rates||{}).INR};if(!(n.usd>0&&n.inr>0))throw Error('bad rate')}
+  n.at=new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});live=n;apply();
+ }catch(e){msg=live?`Could not refresh. Still using the rate from ${live.at}.`:'Could not get the live rate. The rates below may be old, so check them or type in your own.'}
+ busy=0;$('again').disabled=false;$('again').textContent='Refresh rate';draw();save();
+}
+function put(s){
+ $(s.mode=='b'?'mB':'mW').checked=true;$('k'+s.k).checked=true;$({p:'kP',g:'kG',f:'kF'}[s.mk]).checked=true;$('g'+s.gst).checked=true;
+ $('wt').value=s.w;$('unit').value='1';if(s.budget)$('budget').value=s.budget;
+ for(const i of['making','disc','stone','waste','pcs','hall','oldW','oldK','oldD'])$(i).value=s[i];
+ $('dX').open=!!(s.stone||s.waste||s.pcs>1);$('dO').open=!!s.oldW;draw();save();
+}
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('input',e=>{if(/^r\d/.test(e.target.id))touch();
+ if(e.target.name=='src'&&e.target.value=='live'){if(live)apply();else msg='';load()}
+ if(e.target.id=='prem')apply();
+ if(e.target.name=='mk')$('making').value={p:12,g:1200,f:1500}[e.target.value];draw();save()});
+$('fill').addEventListener('click',()=>{K.slice(1).forEach(k=>$('r'+k).value=Math.round(rate(24)*P[k]));touch();draw();save()});
+$('exg').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){put(ex[b.dataset.e][1]);$('calc').scrollIntoView()}});
+$('again').addEventListener('click',load);
+$('reset').addEventListener('click',()=>{K.forEach(k=>$('r'+k).value=base[k]);rDate='';$('sL').checked=true;$('prem').value=17.5;$('budget').value=100000;apply();put(defs);load()});
+$('copy').addEventListener('click',async()=>{const[s,r]=last,t=`Gold jewellery bill (${s.k}K)\n`+lines(r,s).map(l=>l[0]+': '+rs(l[1])).join('\n')+`\n${r.total<0?'You get back':'You pay'}: ${rs(Math.abs(r.total))}`;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy not allowed here'}setTimeout(()=>$('copy').textContent='Copy bill',1800)});
+draw();load();setInterval(load,REFRESH_MIN*60000);
+}</script>
+</body></html>
